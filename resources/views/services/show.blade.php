@@ -146,7 +146,10 @@
 {{-- Related --}}
 <section class="section section--dark">
     <div class="container">
-        <x-section-head eyebrow="Related services" title="Other services you may need" />
+        <div class="head-row">
+            <x-section-head eyebrow="Related services" title="Other services you may need" />
+            <a href="{{ route('services') }}" class="btn btn--glass" data-reveal="up">All concrete cutting services <x-icon name="arrow" size="18" /></a>
+        </div>
         <div class="bento bento--3" data-stagger="card">
             @foreach ($related as $r)
                 <x-service-card :service="$r" />

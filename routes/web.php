@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\GoneController;
 use App\Http\Controllers\LegacyRedirectController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\PageController;
@@ -33,6 +34,7 @@ Route::post('/contact-us', [ContactController::class, 'store'])
 // SEO files
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots']);
+Route::get('/llms.txt', [SeoController::class, 'llms']);
 
 /*
 |--------------------------------------------------------------------------
@@ -42,34 +44,47 @@ Route::get('/robots.txt', [SeoController::class, 'robots']);
 | ->defaults('to', ...) instead of closures, so `php artisan route:cache` works.
 */
 $legacy = [
-    // removed pages
+    // removed pages with a close match
     '/our-team' => '/about-us/',
     '/team-details/{any?}' => '/about-us/',
     '/services' => '/our-services/',
     '/our-services/page/{any?}' => '/our-services/',
     '/home' => '/',
     '/portfolio/{any?}' => '/our-projects/',
-    '/pxl-template/{any?}' => '/',
-    '/author/{any?}' => '/about-us/',
-    // old short service URLs
-    '/core-cutting' => '/service/core-cutting/',
-    '/wall-saw-cutting' => '/service/wall-saw-cutting/',
-    '/wire-saw-cutting' => '/service/wire-saw-cutting/',
-    '/floor-saw-cutting' => '/service/floor-saw-cutting/',
-    '/concrete-scanning' => '/service/concrete-scanning/',
-    // WordPress system URLs
-    '/feed/{any?}' => '/',
-    '/comments/feed/{any?}' => '/',
-    '/blog/{any?}' => '/',
-    '/category/{any?}' => '/',
-    '/tag/{any?}' => '/',
+    // sitemaps
     '/wp-sitemap.xml' => '/sitemap.xml',
     '/wp-sitemap-{any}.xml' => '/sitemap.xml',
     '/sitemap_index.xml' => '/sitemap.xml',
 ];
+// old short service URLs: /core-cutting/ → /service/core-cutting/ (every service)
+foreach (['core-cutting', 'concrete-cutting', 'wall-saw-cutting', 'wire-saw-cutting', 'floor-saw-cutting',
+          'concrete-scanning', 'diamond-drilling', 'chemical-anchoring', 'controlled-demolition', 'civil-work'] as $slug) {
+    $legacy["/{$slug}"] = "/service/{$slug}/";
+}
 foreach ($legacy as $uri => $to) {
     Route::get($uri, LegacyRedirectController::class)->where('any', '.*')->defaults('to', $to);
 }
+
+/*
+| 410 Gone — old WordPress / theme-demo URLs with no close match. These used to
+| 301 to the home page, which Google reports as soft 404s. A 410 drops them
+| from the index cleanly. Do NOT point these at the home page again.
+*/
+$gone = [
+    '/feed/{any?}',
+    '/comments/feed/{any?}',
+    '/blog/{any?}',
+    '/category/{any?}',
+    '/tag/{any?}',
+    '/author/{any?}',
+    '/pxl-template/{any?}',
+    '/wp-includes/{any}',
+];
+foreach ($gone as $uri) {
+    Route::get($uri, GoneController::class)->where('any', '.*');
+}
+// any old post/page feed: /some-old-post/feed/, /some-old-post/feed/rss2/
+Route::get('/{any}/feed/{rest?}', GoneController::class)->where(['any' => '.+', 'rest' => '.*']);
 
 // Old upload images (incl. WordPress size variants like -300x213) → the new optimised WebP.
 $oldImages = [
@@ -92,6 +107,5 @@ foreach ($oldImages as $stem => $new) {
         ->where(['year' => '\d{4}', 'month' => '\d{2}', 'variant' => '(-\d+x\d+)?\.(jpe?g|png|webp)'])
         ->defaults('to', "/assets/images/{$new}.webp");
 }
-// Anything else under /wp-content or /wp-includes (themes, plugins, other uploads)
-Route::get('/wp-content/{any}', LegacyRedirectController::class)->where('any', '.*')->defaults('to', '/our-projects/');
-Route::get('/wp-includes/{any}', LegacyRedirectController::class)->where('any', '.*')->defaults('to', '/');
+// Anything else under /wp-content (themes, plugins, other uploads) is gone.
+Route::get('/wp-content/{any}', GoneController::class)->where('any', '.*');

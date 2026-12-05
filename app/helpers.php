@@ -9,6 +9,13 @@ if (! function_exists('asset_v')) {
     {
         $file = public_path($path);
 
+        // Prefer the minified build (php artisan assets:minify) when it is
+        // at least as new as the source file.
+        $min = preg_replace('/\.(css|js)$/', '.min.$1', $path);
+        if ($min !== $path && is_file($minFile = public_path($min)) && (! is_file($file) || filemtime($minFile) >= filemtime($file))) {
+            [$path, $file] = [$min, $minFile];
+        }
+
         return asset($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
     }
 }

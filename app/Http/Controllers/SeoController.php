@@ -40,6 +40,47 @@ class SeoController extends Controller
             ->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 
+    /**
+     * /llms.txt — a short Markdown guide to the site for AI assistants and
+     * AI search (llmstxt.org format). Built from the same data as the pages,
+     * so it never drifts from what the site says.
+     */
+    public function llms(): Response
+    {
+        $lines = [
+            '# ' . config('site.name'),
+            '',
+            '> ' . config('site.description'),
+            '',
+            'Based in ' . config('site.address.label') . '. ' . config('site.hours') . '. Serving ' . implode(', ', config('site.area_served')) . '.',
+            '',
+            '- Phone / WhatsApp: ' . config('site.phone'),
+            '- Email: ' . config('site.email'),
+            '',
+            '## Services',
+            '',
+            '- [All services](' . route('services') . '): overview of every concrete cutting service we offer',
+        ];
+        foreach (Content::services() as $s) {
+            $lines[] = '- [' . $s['name'] . '](' . route('service.show', $s['slug']) . '): ' . $s['card'];
+        }
+        $lines = array_merge($lines, ['', '## Areas', '']);
+        foreach (Content::locations() as $key => $l) {
+            $lines[] = '- [Core cutting ' . $l['city'] . '](' . route('location.show', $key) . ')';
+        }
+        $lines = array_merge($lines, [
+            '',
+            '## Company',
+            '',
+            '- [About us](' . route('about') . ')',
+            '- [Our projects](' . route('projects') . ')',
+            '- [Contact us and free quote](' . route('contact') . ')',
+            '',
+        ]);
+
+        return response(implode("\n", $lines), 200)->header('Content-Type', 'text/plain; charset=UTF-8');
+    }
+
     public function robots(): Response
     {
         $lines = app()->environment('production')

@@ -12,6 +12,14 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
+# HSTS: browsers only use HTTPS for this site for the next year.
+# "always" so the 301s (www → apex) carry it too. Browsers ignore the header
+# on plain http://, so it is safe to send without a condition.
+# (No includeSubDomains: other subdomains, e.g. mail, may not all have SSL.)
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 

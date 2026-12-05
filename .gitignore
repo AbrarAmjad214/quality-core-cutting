@@ -30,3 +30,4 @@ Thumbs.db
 /storage/framework/views/*
 !/storage/framework/**/.gitignore
 /database/*.sqlite
+/public/assets/css/*.min.css

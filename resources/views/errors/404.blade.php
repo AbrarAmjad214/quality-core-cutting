@@ -5,7 +5,7 @@
 @section('robots', 'noindex, follow')
 
 @section('content')
-<x-page-hero eyebrow="Error 404" title="This page has been <span class='grad'>cut out</span>"
+<x-page-hero :eyebrow="($gone ?? false) ? 'Page removed' : 'Error 404'" title="This page has been <span class='grad'>cut out</span>"
     lead="It may have moved when we rebuilt the website. Try one of our services below, or get in touch.">
     <a href="{{ route('home') }}" class="btn btn--primary">Back to home <x-icon name="arrow" size="18" /></a>
     <a href="{{ route('contact') }}" class="btn btn--glass">Contact us</a>

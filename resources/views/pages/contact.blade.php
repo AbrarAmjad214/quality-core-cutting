@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Contact Us | Free Quote — Quality Core Cutting UAE')
-@section('description', 'Contact Quality Core Cutting UAE for concrete cutting and core cutting quotes in Dubai, Sharjah and Abu Dhabi. Call +971 50 758 9374 — available 24/7.')
+@section('description', 'Contact Quality Core Cutting UAE for concrete cutting and core cutting quotes in Dubai, Sharjah and Abu Dhabi. Call +971 54 351 6194 — available 24/7.')
 
 @php($crumbs = [['Home', route('home')], ['Contact Us', null]])
 @push('schema')
@@ -28,6 +28,26 @@
                 intro="Tell us about the job — location, what needs cutting or drilling, and your timeline. We’ll reply quickly with a clear price." />
             <x-quote-form id="contact-form" />
         </div>
+    </div>
+</section>
+
+{{-- Quote checklist: helps visitors send everything in one message --}}
+<section class="section section--soft">
+    <div class="container split split--center">
+        <div>
+            <x-section-head eyebrow="Faster quotes" title="What to send us for a quick, accurate price"
+                intro="A price for concrete cutting depends on the material, its thickness and how easy it is to reach. The more of this you can share in your first message, the fewer questions we need to ask before we quote." />
+            <p data-reveal="up">Photos and drawings help most. You can send them on <a href="{{ whatsapp_link() }}" target="_blank" rel="noopener">WhatsApp</a> or by <a href="mailto:{{ config('site.email') }}">email</a>. Not sure which method you need? Describe the opening you want and we will suggest the right one, whether that is <a href="{{ route('service.show', 'core-cutting') }}">core cutting</a>, <a href="{{ route('service.show', 'wall-saw-cutting') }}">wall sawing</a> or another service from <a href="{{ route('services') }}">our services</a>.</p>
+        </div>
+        <x-check-list data-stagger="up" :items="[
+            'Site location: area and emirate',
+            'What needs cutting: wall, floor slab, column or beam',
+            'Material and thickness, e.g. 200 mm reinforced concrete',
+            'Size and number of openings or holes',
+            'Photos of the area, and drawings if you have them',
+            'Access: floor level, working height, power and water on site',
+            'Your timeline, and any working-hour limits on the building',
+        ]" />
     </div>
 </section>
 

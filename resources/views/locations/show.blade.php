@@ -68,8 +68,11 @@
 {{-- Services --}}
 <section class="section section--dark">
     <div class="container">
-        <x-section-head eyebrow="Services" :title="'Our services in ' . e($location['city'])"
-            :intro="'Every service below is available across ' . $location['city'] . ', with GPR concrete scanning before any cutting or drilling.'" />
+        <div class="head-row">
+            <x-section-head eyebrow="Services" :title="'Our services in ' . e($location['city'])"
+                :intro="'Every service below is available across ' . $location['city'] . ', with GPR concrete scanning before any cutting or drilling.'" />
+            <a href="{{ route('services') }}" class="btn btn--glass" data-reveal="up">All concrete cutting services <x-icon name="arrow" size="18" /></a>
+        </div>
         <div class="bento" data-stagger="card">
             @foreach (array_values($services) as $i => $s)
                 <x-service-card :service="$s" :size="$i < 2 ? 'lg' : null" />

@@ -29,7 +29,10 @@ if command -v composer >/dev/null 2>&1; then
     composer install --no-dev --optimize-autoloader --no-interaction
 fi
 
-# 5. production caches
+# 5. minified CSS (public/assets/css/app.min.css, served automatically)
+$PHP artisan assets:minify
+
+# 6. production caches
 $PHP artisan optimize:clear
 $PHP artisan config:cache
 $PHP artisan route:cache

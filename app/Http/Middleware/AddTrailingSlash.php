@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Controllers\GoneController;
 use App\Http\Controllers\LegacyRedirectController;
 use Closure;
 use Illuminate\Http\RedirectResponse;
@@ -26,9 +27,10 @@ class AddTrailingSlash
             return $next($request);
         }
 
-        // Old WordPress URLs redirect straight to their new home in one hop.
+        // Old WordPress URLs redirect straight to their new home in one hop,
+        // or answer 410 straight away (no extra trailing-slash hop first).
         $route = $request->route();
-        if ($route && $route->getControllerClass() === LegacyRedirectController::class) {
+        if ($route && in_array($route->getControllerClass(), [LegacyRedirectController::class, GoneController::class], true)) {
             return $next($request);
         }
 

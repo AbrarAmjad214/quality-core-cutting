@@ -16,7 +16,7 @@ return [
         'city' => 'Dubai',
         'image' => 'wall-saw-cutting-slab',
         'title' => 'Core Cutting & Concrete Cutting in Dubai | 24/7 Service',
-        'description' => 'Core cutting, core drilling and concrete cutting in Dubai with GPR scanning before every job. Wall, wire & floor saw cutting. Call +971 50 758 9374.',
+        'description' => 'Core cutting, core drilling and concrete cutting in Dubai with GPR scanning before every job. Wall, wire & floor saw cutting. Call +971 54 351 6194.',
         'h1' => 'Core Cutting & Concrete Cutting in Dubai',
         'lead' => 'Diamond core drilling, wall sawing, wire sawing and GPR concrete scanning for contractors, fit-out companies and property owners across Dubai — available 24/7.',
         'intro' => [
@@ -36,7 +36,7 @@ return [
             ['How much does core cutting cost in Dubai?', 'Core cutting prices in Dubai depend on the diameter and depth of each hole, how many holes you need, the thickness and reinforcement of the concrete, and access on site. Send us the details on WhatsApp or through the form and we will give you a clear, fixed quote — no hidden costs.'],
             ['Do you scan concrete before core drilling in Dubai?', 'Yes. We carry out GPR concrete scanning before every core cutting and concrete cutting job in Dubai to locate rebar, post-tension cables and embedded services, and mark safe drilling positions on the surface.'],
             ['Can you core drill inside an occupied building or apartment?', 'Yes. We use wet diamond core drills with slurry recovery, which are much quieter and cleaner than hammer drilling, and we can schedule the work around building management hours.'],
-            ['How quickly can you come to site in Dubai?', 'Our teams mobilise quickly across Dubai, and we offer 24/7 emergency core cutting and concrete cutting for urgent work. Call +971 50 758 9374 to check availability.'],
+            ['How quickly can you come to site in Dubai?', 'Our teams mobilise quickly across Dubai, and we offer 24/7 emergency core cutting and concrete cutting for urgent work. Call +971 54 351 6194 to check availability.'],
             ['Which areas of Dubai do you cover?', 'We cover all of Dubai — including Business Bay, Downtown, Dubai Marina, JLT, JVC, Al Quoz, Jebel Ali, Dubai Investment Park, Deira, Bur Dubai and Dubai South.'],
         ],
     ],
@@ -67,7 +67,7 @@ return [
             ['How much does core cutting cost in Abu Dhabi?', 'The price depends on the hole diameter and depth, the number of holes, concrete thickness and reinforcement, and site access. Send us the details and we will give you a clear quote with no hidden costs.'],
             ['Do you do floor saw cutting in Mussafah?', 'Yes. We carry out floor saw cutting, expansion joint cutting and trench cutting for warehouses and industrial units in Mussafah, ICAD and KIZAD.'],
             ['Do you scan the concrete before cutting?', 'Yes. Every core cutting and concrete cutting job in Abu Dhabi starts with GPR concrete scanning to locate rebar, post-tension cables and services.'],
-            ['Do you offer emergency core drilling in Abu Dhabi?', 'Yes, we offer 24/7 emergency core cutting and concrete cutting across Abu Dhabi. Call +971 50 758 9374.'],
+            ['Do you offer emergency core drilling in Abu Dhabi?', 'Yes, we offer 24/7 emergency core cutting and concrete cutting across Abu Dhabi. Call +971 54 351 6194.'],
         ],
     ],
 
@@ -76,7 +76,7 @@ return [
         'city' => 'Sharjah',
         'image' => 'floor-saw-cutting-car-park',
         'title' => 'Core Cutting & Concrete Cutting in Sharjah | 24/7 Service',
-        'description' => 'Core cutting, concrete cutting, floor sawing and wire sawing in Sharjah — Industrial Area, Muwaileh, Al Nahda & more. GPR scanned first. Call +971 50 758 9374.',
+        'description' => 'Core cutting, concrete cutting, floor sawing and wire sawing in Sharjah — Industrial Area, Muwaileh, Al Nahda & more. GPR scanned first. Call +971 54 351 6194.',
         'h1' => 'Core Cutting & Concrete Cutting in Sharjah',
         'lead' => 'Concrete cutting, core drilling, floor and wire sawing and GPR scanning for warehouses, residential buildings and commercial projects across Sharjah.',
         'intro' => [
@@ -97,7 +97,7 @@ return [
             ['How much does concrete cutting cost in Sharjah?', 'It depends on the type of cut, the length or number of holes, concrete thickness and reinforcement, and access. Tell us about the job and we will send a clear quote — no hidden costs.'],
             ['Can you remove an old machine foundation?', 'Yes. We use diamond wire saw cutting to slice heavy foundations and plinths into manageable blocks with far less vibration than breaking.'],
             ['Do you scan before drilling in Sharjah?', 'Yes. We carry out GPR concrete scanning before every core cutting and concrete cutting job to avoid rebar, cables and pipes.'],
-            ['Do you work 24/7 in Sharjah?', 'Yes, we provide 24/7 emergency core cutting and concrete cutting across Sharjah. Call +971 50 758 9374.'],
+            ['Do you work 24/7 in Sharjah?', 'Yes, we provide 24/7 emergency core cutting and concrete cutting across Sharjah. Call +971 54 351 6194.'],
         ],
     ],
 ];

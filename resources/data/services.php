@@ -1241,26 +1241,29 @@ return [
         'description' => 'Safe, engineered demolition for partial and full structures — using diamond wire saws, hydraulic bursting, and robotic demolition equipment across the UAE.',
         'h1' => 'Controlled Demolition Services in Dubai, Sharjah & Abu Dhabi',
         'lead' => 'Safe, engineered demolition for partial and full structures — using diamond wire saws, hydraulic bursting, and robotic demolition equipment across the UAE.',
-        'intro' => 'Quality Core Cutting UAE provides professional controlled demolition services across Dubai, Sharjah, Abu Dhabi, and every Emirate. From partial structural removal to full building demolition, our teams combine wire saw cutting, concrete scanning, and hydraulic demolition equipment to bring structures down safely, with full control over noise, dust, and debris.',
+        'intro' => 'Quality Core Cutting UAE carries out controlled demolition in Dubai, Sharjah, Abu Dhabi and every other Emirate. We handle anything from removing one wall to taking down a whole building. Our teams use wire saws, concrete scanning and hydraulic tools. This keeps noise, dust and debris under control.',
         'what' => [
             'heading' => 'What Is Controlled Demolition?',
             'body' => [
-                'Controlled demolition is a planned, engineered approach to removing all or part of a concrete structure using precise cutting and demolition techniques — rather than uncontrolled methods like wrecking balls or unplanned breaking. It relies on detailed structural assessment, sequencing, and specialist equipment such as wire saws, hydraulic bursting tools, and robotic demolition machines At Quality Core Cutting UAE, our controlled demolition teams handle everything from partial wall and floor removal to full structural demolition of buildings, bridges, and industrial facilities across Dubai, Sharjah, and Abu Dhabi. Every project starts with concrete scanning and structural analysis to plan a safe, sequenced demolition that protects surrounding structures and workers',
+                'Controlled demolition means taking down all or part of a concrete structure in a planned way. Instead of a wrecking ball or random breaking, the structure is cut and removed in a set order.',
+                'The work is based on a structural assessment. It uses specialist tools such as wire saws, hydraulic bursting tools and robotic demolition machines.',
+                'Our teams remove single walls and floors, and also demolish whole buildings, bridges and industrial facilities. We work across Dubai, Sharjah and Abu Dhabi.',
+                'Every project starts with concrete scanning and a structural check. From these we plan each step, so nearby structures and workers stay safe.',
             ],
             'uses' => [
                 'Partial demolition for renovations and structural alterations',
                 'Full building demolition for redevelopment projects',
                 'Removal of damaged or unsafe structural elements',
                 'Bridge and infrastructure demolition',
-                'Demolition in confined or sensitive urban site',
+                'Demolition on confined or sensitive urban sites',
                 'Selective demolition for interior strip-outs and reconfiguration',
             ],
-            'note' => 'Every project starts with a detailed structural assessment — load-bearing elements, sequencing, and site constraints — so demolition is planned to maintain stability throughout. Whether it’s a single-room strip-out or a full building demolition, our teams sequence every cut and removal step for safety and control.',
+            'note' => 'First we check the load-bearing elements, the site limits and the order of work. Then we plan the demolition so the structure stays stable at every stage. This applies to a one-room strip-out and to a full building alike.',
             'uses_heading' => 'Common Uses of Controlled Demolition',
         ],
         'why' => [
             'heading' => 'Why Choose Professional Controlled Demolition Over Uncontrolled Methods',
-            'body' => 'Uncontrolled demolition methods create unpredictable structural loads, excessive dust and noise, and higher risk to workers and surrounding buildings. Controlled demolition removes that uncertainty by sequencing every cut and removal step based on a detailed structural assessment — critical in dense urban environments like Dubai and Abu Dhabi where sites often sit close to occupied buildings Quality Core Cutting UAE combines concrete scanning, wire saw cutting, and hydraulic demolition tools to bring down structures safely, with careful control over vibration, dust, and debris throughout the process.',
+            'body' => 'Uncontrolled demolition puts sudden, unplanned loads on a structure. It also creates heavy dust and noise, and it puts workers and nearby buildings at risk. Controlled demolition avoids this. Every cut and lift follows a plan based on a structural assessment. This matters in Dubai and Abu Dhabi, where many sites sit right next to occupied buildings. We combine concrete scanning, wire saw cutting and hydraulic tools to keep vibration, dust and debris low from start to finish.',
             'points' => [
                 'Engineered sequencing to maintain structural stability during demolition',
                 'Reduced risk to workers, surrounding structures, and the public',
@@ -1303,11 +1306,11 @@ return [
                 ],
                 [
                     'Industrial Facilities',
-                    'Controlled demolition of bridges, overpasses, and public structures.',
+                    'Removal of plant bases, slabs and structures in factories and warehouses.',
                 ],
                 [
                     'Infrastructure Projects',
-                    'Core cutting for utility routing in roads, bridges, and public structures.',
+                    'Controlled demolition of bridges, overpasses and public structures.',
                 ],
                 [
                     'Redevelopment Projects',
