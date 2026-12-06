@@ -18,7 +18,7 @@
     <div class="container contact">
         <ul class="contact-cards" data-stagger="card">
             <li><a class="contact-card" href="{{ tel_link() }}" data-tilt="5"><x-icon name="phone" size="26" /><span><small>Phone (24/7)</small>{{ config('site.phone') }}</span></a></li>
-            <li><a class="contact-card" href="{{ whatsapp_link() }}" target="_blank" rel="noopener" data-tilt="5"><x-icon name="whatsapp" size="26" /><span><small>WhatsApp</small>Chat with our team</span></a></li>
+            <li><a class="contact-card" href="{{ whatsapp_link() }}" target="_blank" rel="nofollow noopener" data-tilt="5"><x-icon name="whatsapp" size="26" /><span><small>WhatsApp</small>Chat with our team</span></a></li>
             <li><a class="contact-card" href="mailto:{{ config('site.email') }}" data-tilt="5"><x-icon name="mail" size="26" /><span><small>Email</small>{{ config('site.email') }}</span></a></li>
             <li><a class="contact-card" href="{{ config('site.map_url') }}" target="_blank" rel="noopener" data-tilt="5"><x-icon name="pin" size="26" /><span><small>Location</small>{{ config('site.address.label') }}</span></a></li>
             <li><div class="contact-card"><x-icon name="clock" size="26" /><span><small>Hours</small>{{ config('site.hours') }}</span></div></li>
@@ -37,7 +37,7 @@
         <div>
             <x-section-head eyebrow="Faster quotes" title="What to send us for a quick, accurate price"
                 intro="A price for concrete cutting depends on the material, its thickness and how easy it is to reach. The more of this you can share in your first message, the fewer questions we need to ask before we quote." />
-            <p data-reveal="up">Photos and drawings help most. You can send them on <a href="{{ whatsapp_link() }}" target="_blank" rel="noopener">WhatsApp</a> or by <a href="mailto:{{ config('site.email') }}">email</a>. Not sure which method you need? Describe the opening you want and we will suggest the right one, whether that is <a href="{{ route('service.show', 'core-cutting') }}">core cutting</a>, <a href="{{ route('service.show', 'wall-saw-cutting') }}">wall sawing</a> or another service from <a href="{{ route('services') }}">our services</a>.</p>
+            <p data-reveal="up">Photos and drawings help most. You can send them on <a href="{{ whatsapp_link() }}" target="_blank" rel="nofollow noopener">WhatsApp</a> or by <a href="mailto:{{ config('site.email') }}">email</a>. Not sure which method you need? Describe the opening you want and we will suggest the right one, whether that is <a href="{{ route('service.show', 'core-cutting') }}">core cutting</a>, <a href="{{ route('service.show', 'wall-saw-cutting') }}">wall sawing</a> or another service from <a href="{{ route('services') }}">our services</a>.</p>
         </div>
         <x-check-list data-stagger="up" :items="[
             'Site location: area and emirate',

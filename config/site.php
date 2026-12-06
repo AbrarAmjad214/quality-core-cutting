@@ -21,6 +21,7 @@ return [
     'phone'     => '+971 54 351 6194',
     'phone_raw' => '+971543516194',
     'whatsapp'  => '971543516194',
+    'whatsapp_text' => 'Hello, I would like a quote for concrete cutting work.',
     'email'     => 'info@qualitycorecuttinguae.com',
     'hours'     => 'Open 24 hours, 7 days a week',
 

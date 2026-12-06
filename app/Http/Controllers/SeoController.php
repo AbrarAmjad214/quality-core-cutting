@@ -84,7 +84,7 @@ class SeoController extends Controller
     public function robots(): Response
     {
         $lines = app()->environment('production')
-            ? ['User-agent: *', 'Disallow:', '', 'Sitemap: ' . route('sitemap')]
+            ? ['User-agent: *', 'Disallow: /whatsapp/', '', 'Sitemap: ' . route('sitemap')]
             : ['User-agent: *', 'Disallow: /', '', '# Not production: crawling disabled (APP_ENV=' . app()->environment() . ')'];
 
         return response(implode("\n", $lines) . "\n", 200)->header('Content-Type', 'text/plain');

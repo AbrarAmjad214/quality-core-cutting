@@ -55,7 +55,7 @@
 
 {{-- Floating WhatsApp / call buttons --}}
 <div class="float-actions">
-    <a href="{{ whatsapp_link() }}" class="float-btn float-btn--wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><x-icon name="whatsapp" size="28" /></a>
+    <a href="{{ whatsapp_link() }}" class="float-btn float-btn--wa" target="_blank" rel="nofollow noopener" aria-label="Chat on WhatsApp"><x-icon name="whatsapp" size="28" /></a>
     <a href="{{ tel_link() }}" class="float-btn float-btn--call" aria-label="Call {{ config('site.phone') }}"><x-icon name="phone" size="24" /></a>
 </div>
 

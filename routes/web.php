@@ -7,6 +7,7 @@ use App\Http\Controllers\LocationController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\WhatsAppController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -30,6 +31,9 @@ Route::get('/core-cutting-{city}', [LocationController::class, 'show'])
 Route::post('/contact-us', [ContactController::class, 'store'])
     ->middleware('throttle:6,1')
     ->name('contact.store');
+
+// WhatsApp chat: redirects to wa.me (disallowed in robots.txt, see WhatsAppController)
+Route::get('/whatsapp', WhatsAppController::class)->name('whatsapp');
 
 // SEO files
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');

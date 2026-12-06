@@ -9,11 +9,16 @@ if (! function_exists('asset_v')) {
     {
         $file = public_path($path);
 
-        // Prefer the minified build (php artisan assets:minify) when it is
-        // at least as new as the source file.
-        $min = preg_replace('/\.(css|js)$/', '.min.$1', $path);
-        if ($min !== $path && is_file($minFile = public_path($min)) && (! is_file($file) || filemtime($minFile) >= filemtime($file))) {
-            [$path, $file] = [$min, $minFile];
+        // Serve the minified CSS. It is built here on the first request after
+        // app.css changes (deploy.sh also builds it with `php artisan
+        // assets:minify`), so a deploy without SSH still gets minified CSS.
+        // If building fails the readable file is served instead.
+        if (str_ends_with($path, '.css') && is_file($file)) {
+            $minFile = public_path($min = preg_replace('/\.css$/', '.min.css', $path));
+            if ((is_file($minFile) && filemtime($minFile) >= filemtime($file)) || \App\Support\CssMinifier::build($file)) {
+                clearstatcache(true, $minFile);
+                [$path, $file] = [$min, $minFile];
+            }
         }
 
         return asset($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
@@ -28,8 +33,14 @@ if (! function_exists('tel_link')) {
 }
 
 if (! function_exists('whatsapp_link')) {
-    function whatsapp_link(string $text = 'Hello, I would like a quote for concrete cutting work.'): string
+    /**
+     * Internal /whatsapp/ redirect (see WhatsAppController), not wa.me itself:
+     * wa.me returns 429 to site-audit crawlers, which flag it as a broken link.
+     */
+    function whatsapp_link(?string $text = null): string
     {
-        return 'https://wa.me/' . config('site.whatsapp') . '?text=' . rawurlencode($text);
+        $url = route('whatsapp');
+
+        return $text === null || $text === config('site.whatsapp_text') ? $url : $url . '?text=' . rawurlencode($text);
     }
 }
