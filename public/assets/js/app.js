@@ -3,7 +3,8 @@
    3. Split-text reveal   4. Scroll reveals (3D / clip / fade)
    5. Parallax            6. 3D tilt + spotlight cards
    7. Count-up numbers    8. Pinned horizontal scroll
-   9. Hero 3D scene loader   10. Quote form                          */
+   9. Hero 3D scene loader   10. Quote form
+   11. Lead click tracking (call / email / WhatsApp)                 */
 (function () {
     'use strict';
     var doc = document.documentElement;
@@ -274,7 +275,9 @@
                     if (r.ok) {
                         form.reset();
                         show(r.data.message, true);
-                        if (window.gtag) window.gtag('event', 'generate_lead', { form: form.id });
+                        // Go to the thank-you page. generate_lead fires THERE (once per
+                        // submission), so the hit is never lost to the page change.
+                        if (r.data.redirect) window.location.href = r.data.redirect;
                         return;
                     }
                     var errors = (r.data && r.data.errors) || {};
@@ -294,5 +297,29 @@
                 .catch(function () { show('Could not send right now. Please call or WhatsApp us instead.'); })
                 .finally(function () { form.classList.remove('is-sending'); });
         });
+    });
+
+    /* ---------- 11. Lead click tracking (call / email / WhatsApp) ----------
+       One delegated listener for every page, so links added later are covered too.
+       Fires on click only, never on page load or form submit. */
+    function track(name, params) {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', name, params);
+            return;
+        }
+        // gtag.js reads Arguments objects from dataLayer, so push one the same way gtag() does
+        window.dataLayer = window.dataLayer || [];
+        (function () { window.dataLayer.push(arguments); })('event', name, params);
+    }
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        var name = null;
+        if (href.indexOf('tel:') === 0) name = 'lead_call';
+        else if (href.indexOf('mailto:') === 0) name = 'lead_email';
+        else if (href.indexOf('/whatsapp/') !== -1 || href.indexOf('wa.me') !== -1) name = 'lead_whatsapp';
+        if (!name) return;
+        track(name, { link_url: link.href, page_path: window.location.pathname });
     });
 })();

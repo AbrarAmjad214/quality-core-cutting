@@ -6,6 +6,7 @@
 <form class="quote-form" id="{{ $id }}" method="post" action="{{ route('contact.store') }}" data-ajax novalidate>
     @csrf
     <input type="hidden" name="page" value="{{ url()->current() }}">
+    <input type="hidden" name="form_id" value="{{ $id }}">
     <div class="hp" aria-hidden="true">
         <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     </div>

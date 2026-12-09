@@ -21,12 +21,24 @@ Route::get('/about-us', [PageController::class, 'about'])->name('about');
 Route::get('/our-services', [PageController::class, 'services'])->name('services');
 Route::get('/our-projects', [PageController::class, 'projects'])->name('projects');
 Route::get('/contact-us', [PageController::class, 'contact'])->name('contact');
+
+// Old WordPress /service/ slugs that Google still has → closest live service.
+// Must be registered BEFORE /service/{slug}, or that route catches them as 404s.
+$oldServices = [
+    'building-construction' => 'civil-work',
+];
+foreach ($oldServices as $old => $new) {
+    Route::get("/service/{$old}", LegacyRedirectController::class)->defaults('to', "/service/{$new}/");
+}
 Route::get('/service/{slug}', [ServiceController::class, 'show'])->name('service.show');
 
 // City landing pages (local SEO): /core-cutting-dubai/, /core-cutting-abu-dhabi/, /core-cutting-sharjah/
 Route::get('/core-cutting-{city}', [LocationController::class, 'show'])
     ->whereIn('city', ['dubai', 'abu-dhabi', 'sharjah'])
     ->name('location.show');
+
+// Shown after a quote/contact form is sent (noindex, not in the sitemap).
+Route::get('/thank-you', [PageController::class, 'thankYou'])->name('thank-you');
 
 Route::post('/contact-us', [ContactController::class, 'store'])
     ->middleware('throttle:6,1')
@@ -55,6 +67,7 @@ $legacy = [
     '/our-services/page/{any?}' => '/our-services/',
     '/home' => '/',
     '/portfolio/{any?}' => '/our-projects/',
+    '/contact' => '/contact-us/',
     // sitemaps
     '/wp-sitemap.xml' => '/sitemap.xml',
     '/wp-sitemap-{any}.xml' => '/sitemap.xml',

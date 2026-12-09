@@ -84,7 +84,10 @@ class SeoController extends Controller
     public function robots(): Response
     {
         $lines = app()->environment('production')
-            ? ['User-agent: *', 'Disallow: /whatsapp/', '', 'Sitemap: ' . route('sitemap')]
+            // Sitemap line pinned to the canonical host (same host .htaccess forces),
+            // so it never depends on how the request reached PHP.
+            // /whatsapp/ is only a redirect to wa.me (see WhatsAppController): blocked on purpose.
+            ? ['User-agent: *', 'Disallow: /whatsapp/', '', 'Sitemap: https://qualitycorecuttinguae.com/sitemap.xml']
             : ['User-agent: *', 'Disallow: /', '', '# Not production: crawling disabled (APP_ENV=' . app()->environment() . ')'];
 
         return response(implode("\n", $lines) . "\n", 200)->header('Content-Type', 'text/plain');

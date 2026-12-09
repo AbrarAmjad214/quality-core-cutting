@@ -18,10 +18,9 @@ class ContactController extends Controller
         $success = 'Thank you! Your enquiry has been sent. Our team will contact you shortly.';
 
         // Honeypot: real visitors never fill the hidden "website" field.
+        // Bots get the same answer, but no lead is stored (so no conversion is tracked).
         if (filled($request->input('website'))) {
-            return $request->expectsJson()
-                ? response()->json(['message' => $success])
-                : back()->with('form_success', $success);
+            return $this->done($request, $success);
         }
 
         try {
@@ -32,6 +31,7 @@ class ContactController extends Controller
                 'service' => ['nullable', 'string', 'max:80'],
                 'message' => ['nullable', 'string', 'max:3000'],
                 'page' => ['nullable', 'string', 'max:200'],
+                'form_id' => ['nullable', 'string', 'max:40', 'regex:/^[a-z0-9\-]+$/i'],
             ], [
                 'phone.regex' => 'Please enter a valid phone number.',
             ]);
@@ -104,8 +104,25 @@ class ContactController extends Controller
             }
         }
 
+        // For the thank-you page: who sent it (kept 30 min so a reload works),
+        // plus a one-time flag so generate_lead fires once per submission.
+        $request->session()->put('lead', [
+            'name' => $data['name'],
+            'service' => $serviceName !== 'Not specified' ? $serviceName : null,
+            'at' => now()->timestamp,
+        ]);
+        $request->session()->flash('lead_event', ['form' => $data['form_id'] ?? 'quote-form']);
+
+        return $this->done($request, $success);
+    }
+
+    /** Success answer: JSON for the in-page form (app.js follows "redirect"), else a redirect. */
+    private function done(Request $request, string $message): JsonResponse|RedirectResponse
+    {
+        $url = route('thank-you');
+
         return $request->expectsJson()
-            ? response()->json(['message' => $success])
-            : back()->with('form_success', $success);
+            ? response()->json(['message' => $message, 'redirect' => $url])
+            : redirect()->to($url);
     }
 }
