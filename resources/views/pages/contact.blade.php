@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Contact Us | Free Quote — Quality Core Cutting UAE')
-@section('description', 'Contact Quality Core Cutting UAE for concrete cutting and core cutting quotes in Dubai, Sharjah and Abu Dhabi. Call +971 54 351 6194 — available 24/7.')
+@section('description', 'Contact Quality Core Cutting UAE for concrete cutting and core cutting quotes in Dubai, Sharjah and Abu Dhabi. Call +971 50 758 9374 — available 24/7.')
 
 @php($crumbs = [['Home', route('home')], ['Contact Us', null]])
 @push('schema')
