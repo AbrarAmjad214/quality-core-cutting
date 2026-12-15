@@ -1415,8 +1415,8 @@ return [
                 'Minor civil works for maintenance and facility upgrades',
             ],
             'note' => '',
-            'uses_heading' => 'WHY PROFESSIONAL CIVIL WORK MATTERS',
-            'fast_track' => 'Site Assessment → Scan (If Needed) → Drill → Cleanup & Handover',
+            'uses_heading' => 'Common Types of Civil Work',
+            'fast_track' => 'Site Assessment → Site Preparation → Civil Works → Quality Check & Handover',
         ],
         'why' => [
             'heading' => 'Why Choose Professional Civil Work Contractors',
