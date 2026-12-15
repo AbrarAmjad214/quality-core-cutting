@@ -16,6 +16,7 @@
                 <li><a href="{{ route('about') }}">About Us</a></li>
                 <li><a href="{{ route('services') }}">Our Services</a></li>
                 <li><a href="{{ route('projects') }}">Our Projects</a></li>
+                <li><a href="{{ route('faqs') }}">FAQs</a></li>
                 <li><a href="{{ route('contact') }}">Contact Us</a></li>
             </ul>
             <h2 class="site-footer__title site-footer__title--gap">Areas</h2>

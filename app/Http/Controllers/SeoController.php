@@ -30,6 +30,7 @@ class SeoController extends Controller
         }
         $pages[] = ['url' => route('about'), 'time' => $viewTime('pages/about'), 'priority' => '0.6', 'images' => [$img('wall-saw-cutting-indoor')]];
         $pages[] = ['url' => route('projects'), 'time' => $viewTime('pages/projects'), 'priority' => '0.6', 'images' => [$img('wire-saw-cutting-site'), $img('floor-saw-cutting-car-park')]];
+        $pages[] = ['url' => route('faqs'), 'time' => max($viewTime('pages/faqs'), $dataTime('faqs')), 'priority' => '0.7', 'images' => []];
         $pages[] = ['url' => route('contact'), 'time' => $viewTime('pages/contact'), 'priority' => '0.7', 'images' => []];
 
         foreach ($pages as &$p) {
@@ -74,6 +75,7 @@ class SeoController extends Controller
             '',
             '- [About us](' . route('about') . ')',
             '- [Our projects](' . route('projects') . ')',
+            '- [FAQs](' . route('faqs') . '): choosing a cutting method, safety and approvals, timing and prices',
             '- [Contact us and free quote](' . route('contact') . ')',
             '',
         ]);

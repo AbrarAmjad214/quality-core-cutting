@@ -41,6 +41,14 @@ class PageController extends Controller
         ]);
     }
 
+    public function faqs(): View
+    {
+        return view('pages.faqs', [
+            'faqs' => Content::get('faqs'),
+            'services' => Content::services(),
+        ]);
+    }
+
     public function contact(): View
     {
         return view('pages.contact', [

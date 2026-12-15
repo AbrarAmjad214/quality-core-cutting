@@ -286,7 +286,7 @@ return [
                 'Diamond blades rated for reinforced concrete, screed, and masonry',
             ],
         ],
-        'faq_heading' => 'Frequently Asked Questions About Core Cutting',
+        'faq_heading' => 'Frequently Asked Questions About Concrete Cutting',
         'faqs' => [
             [
                 'What is concrete cutting used for?',
@@ -298,6 +298,10 @@ return [
             ],
             [
                 'How long does concrete cutting take?',
+                'It depends on the length and depth of the cut, the thickness of the concrete, how much steel is in it, and access on site. Send us the details and we will give you a time estimate with your quote.',
+            ],
+            [
+                'Do you scan the concrete before cutting?',
                 'Yes. We carry out concrete scanning before every concrete cutting job to detect rebar, post-tension cables, and hidden utilities.',
             ],
             [
@@ -741,14 +745,14 @@ return [
                 'Section-lifting and handling equipment for slab removal',
             ],
         ],
-        'faq_heading' => 'Frequently Asked Questions About Core Cutting',
+        'faq_heading' => 'Frequently Asked Questions About Floor Saw Cutting',
         'faqs' => [
             [
-                'What is concrete cutting used for?',
+                'What is floor saw cutting used for?',
                 'Floor saw cutting is used for expansion joint cutting, slab cutting, road cutting, and trenching for drainage, cabling, or pipework.',
             ],
             [
-                'What is the difference between concrete cutting and core cutting?',
+                'What is the difference between floor saw cutting and wall saw cutting?',
                 'Floor saw cutting is used for horizontal surfaces like slabs, floors, and roads, while wall saw cutting is used for vertical concrete walls.',
             ],
             [
@@ -1226,7 +1230,7 @@ return [
                 'We provide chemical anchoring services across Dubai, Sharjah, Abu Dhabi, Al Ain, Ajman, Ras Al Khaimah, Fujairah, and Umm Al Quwain.',
             ],
             [
-                'Do you offer emergency chemical anchoring?Do you offer emergency chemical anchoring?Do you offer emergency chemical anchoring?',
+                'Do you offer emergency chemical anchoring?',
                 'Yes, we provide 24/7 emergency chemical anchoring services across the UAE for urgent structural and construction needs.',
             ],
         ],
@@ -1511,31 +1515,27 @@ return [
         'faqs' => [
             [
                 'What does civil work include?',
-                'Diamond drilling is used for anchor holes, cable and wiring penetrations, ventilation holes, and fixture installations in concrete, block, and masonry.',
+                'Our civil work covers concrete works such as foundations and slabs, blockwork, plastering, screeding, structural alterations, site preparation and minor works for building maintenance.',
             ],
             [
-                'How is diamond drilling different from core cutting?',
-                'Diamond drilling typically refers to smaller-diameter holes for anchors, cables, and fixtures, while core cutting often covers larger-diameter openings for pipes and ducting — both use similar diamond-tipped technology.',
+                'Can you do the cutting and the civil work together?',
+                'Yes. We can cut an opening or remove a concrete section, then carry out the blockwork, plastering or finishing that follows. You deal with one contractor, and the work is scheduled together.',
             ],
             [
-                'Do you scan the concrete before diamond drilling?',
-                'For structural or load-bearing areas, yes — we scan with GPR equipment to check for rebar before drilling. For smaller, non-structural fixings, scanning may not be required.',
+                'Do you take on small civil works as well as larger projects?',
+                'Yes. We carry out minor civil works for maintenance and building upgrades, as well as work for villa renovations, commercial fit-outs, and industrial and infrastructure projects.',
             ],
             [
-                'How long does diamond drilling take?',
-                'Most diamond drilling holes take just a few minutes each, making it ideal for quick-turnaround jobs and batch drilling.',
+                'Do you scan the concrete before structural alterations?',
+                'Yes. When civil work involves cutting or drilling into existing concrete, we scan it with GPR first to locate rebar, post-tension cables and embedded services.',
             ],
             [
-                'Is diamond drilling suitable for finished or occupied spaces?',
-                'Yes, diamond drilling produces minimal dust and noise, making it suitable for occupied buildings and finished interiors.',
+                'How much does civil work cost?',
+                'The cost depends on the scope, materials, size of the area and site access. Send us your drawings or photos and we will prepare a clear, itemized quote with no hidden costs.',
             ],
             [
-                'Which areas do you provide diamond drilling services in?',
-                'We provide diamond drilling services across Dubai, Sharjah, Abu Dhabi, Al Ain, Ajman, Ras Al Khaimah, Fujairah, and Umm Al Quwain.',
-            ],
-            [
-                'Do you offer emergency diamond drilling?',
-                'Yes, we provide 24/7 emergency diamond drilling services across the UAE for urgent maintenance and construction needs.',
+                'Which areas do you provide civil work services in?',
+                'We provide civil work services across Dubai, Sharjah, Abu Dhabi, Al Ain, Ajman, Ras Al Khaimah, Fujairah, and Umm Al Quwain.',
             ],
         ],
     ],
